@@ -260,6 +260,141 @@
         {"depot_id": "WH-SH-01", "region_code": "CN-310000", "lot_code": "LOT-2670U", "available_units": 30, "expiry_date": "2027-09-01", "priority_weight": 1.3},
         {"depot_id": "WH-GZ-02", "region_code": "CN-440100", "lot_code": "LOT-2671V", "available_units": 24, "expiry_date": "2027-06-18", "priority_weight": 1.1}
       ]
+    },
+    {
+      "sku_id": "RX-LAG-RENAL-01",
+      "name": "兔慢性肾衰低磷处方粮 1.2kg",
+      "species": ["lagomorph"],
+      "weight_tiers": ["mini", "small", "medium"],
+      "indications": ["chronic_kidney_disease", "azotemia", "hyperphosphatemia", "renal_support"],
+      "symptom_tokens": ["polydipsia", "polyuria", "elevated_creatinine", "low_phosphorus", "renal", "kidney", "weight_loss", "uremia"],
+      "nutrient_vector": {
+        "low_phosphorus": 0.96,
+        "restricted_protein": 0.88,
+        "omega3_epa_dha": 0.82,
+        "hydrolyzed_peptide": 0.10,
+        "urinary_acidifier": 0.12,
+        "low_fat_digestible": 0.30,
+        "glycemic_control": 0.15,
+        "hepatic_copper_low": 0.20,
+        "high_fiber": 0.42
+      },
+      "protein_sources": ["timothy_grass_meal", "soy_protein_isolate"],
+      "clinic_repurchase_count": 360,
+      "historical_exposure_pos": 2,
+      "base_logit": 2.50,
+      "warehouse_lots": [
+        {"depot_id": "WH-SH-01", "region_code": "CN-310000", "lot_code": "LOT-LAGR01A", "available_units": 24, "expiry_date": "2027-08-10", "priority_weight": 1.4},
+        {"depot_id": "WH-HZ-05", "region_code": "CN-330100", "lot_code": "LOT-LAGR01B", "available_units": 18, "expiry_date": "2027-05-20", "priority_weight": 1.1}
+      ]
+    },
+    {
+      "sku_id": "RX-LAG-RENAL-WET",
+      "name": "兔早期肾病适口型湿粮罐组 80g*6",
+      "species": ["lagomorph"],
+      "weight_tiers": ["mini", "small"],
+      "indications": ["early_renal", "chronic_kidney_disease", "renal_support"],
+      "symptom_tokens": ["polydipsia", "elevated_creatinine", "poor_appetite", "renal", "kidney", "sdma_high", "weight_loss"],
+      "nutrient_vector": {
+        "low_phosphorus": 0.90,
+        "restricted_protein": 0.78,
+        "omega3_epa_dha": 0.80,
+        "hydrolyzed_peptide": 0.12,
+        "urinary_acidifier": 0.10,
+        "low_fat_digestible": 0.38,
+        "glycemic_control": 0.14,
+        "hepatic_copper_low": 0.18,
+        "high_fiber": 0.30
+      },
+      "protein_sources": ["alfalfa_meal", "pea_protein"],
+      "clinic_repurchase_count": 210,
+      "historical_exposure_pos": 5,
+      "base_logit": 2.05,
+      "warehouse_lots": [
+        {"depot_id": "WH-SH-01", "region_code": "CN-310000", "lot_code": "LOT-LAGRWE1", "available_units": 16, "expiry_date": "2027-06-30", "priority_weight": 1.2},
+        {"depot_id": "WH-SY-04", "region_code": "CN-210100", "lot_code": "LOT-LAGRWE2", "available_units": 12, "expiry_date": "2027-07-15", "priority_weight": 1.0}
+      ]
+    },
+    {
+      "sku_id": "RX-LAG-URINARY-01",
+      "name": "兔泌尿结石低钙酸化处方粮 1.2kg",
+      "species": ["lagomorph"],
+      "weight_tiers": ["mini", "small", "medium"],
+      "indications": ["urolithiasis", "calcium_crystals", "rabbit_urinary_sludge", "urinary_tract"],
+      "symptom_tokens": ["polydipsia", "urinary", "bladder", "calcium_crystals", "dysuria", "hematuria"],
+      "nutrient_vector": {
+        "low_phosphorus": 0.55,
+        "restricted_protein": 0.60,
+        "omega3_epa_dha": 0.55,
+        "hydrolyzed_peptide": 0.10,
+        "urinary_acidifier": 0.92,
+        "low_fat_digestible": 0.40,
+        "glycemic_control": 0.18,
+        "hepatic_copper_low": 0.15,
+        "high_fiber": 0.55
+      },
+      "protein_sources": ["timothy_grass_meal", "cranberry_extract"],
+      "clinic_repurchase_count": 420,
+      "historical_exposure_pos": 3,
+      "base_logit": 2.30,
+      "warehouse_lots": [
+        {"depot_id": "WH-GZ-02", "region_code": "CN-440100", "lot_code": "LOT-LAGU01A", "available_units": 20, "expiry_date": "2027-05-25", "priority_weight": 1.3},
+        {"depot_id": "WH-SH-01", "region_code": "CN-310000", "lot_code": "LOT-LAGU01B", "available_units": 22, "expiry_date": "2027-09-01", "priority_weight": 1.2}
+      ]
+    },
+    {
+      "sku_id": "RX-LAG-GI-FIBER-01",
+      "name": "兔胃肠淤滞高纤维提摩西处方粮 2kg",
+      "species": ["lagomorph"],
+      "weight_tiers": ["mini", "small", "medium", "large"],
+      "indications": ["gi_stasis", "cecal_dysbiosis", "fiber_deficiency", "anorexia"],
+      "symptom_tokens": ["gi_stasis", "gastrointestinal_stasis", "high_fiber", "timothy_fiber", "anorexia", "poor_appetite", "weight_loss", "cecal_dysbiosis"],
+      "nutrient_vector": {
+        "low_phosphorus": 0.12,
+        "restricted_protein": 0.18,
+        "omega3_epa_dha": 0.10,
+        "hydrolyzed_peptide": 0.08,
+        "urinary_acidifier": 0.08,
+        "low_fat_digestible": 0.88,
+        "glycemic_control": 0.20,
+        "hepatic_copper_low": 0.10,
+        "high_fiber": 0.97
+      },
+      "protein_sources": ["timothy_grass_meal", "oat_fiber"],
+      "clinic_repurchase_count": 980,
+      "historical_exposure_pos": 4,
+      "base_logit": 2.35,
+      "warehouse_lots": [
+        {"depot_id": "WH-CD-03", "region_code": "CN-510100", "lot_code": "LOT-LAGG01A", "available_units": 30, "expiry_date": "2027-07-20", "priority_weight": 1.5},
+        {"depot_id": "WH-SH-01", "region_code": "CN-310000", "lot_code": "LOT-LAGG01B", "available_units": 26, "expiry_date": "2027-04-10", "priority_weight": 1.3}
+      ]
+    },
+    {
+      "sku_id": "RX-LAG-DENTAL-01",
+      "name": "兔牙齿咬合磨损高纤维处方粮 1.5kg",
+      "species": ["lagomorph"],
+      "weight_tiers": ["mini", "small", "medium"],
+      "indications": ["dental_malocclusion", "tooth_wear", "fiber_support"],
+      "symptom_tokens": ["dental_malocclusion", "tooth_overgrowth", "chewing_difficulty", "high_fiber", "timothy_fiber", "drooling"],
+      "nutrient_vector": {
+        "low_phosphorus": 0.10,
+        "restricted_protein": 0.15,
+        "omega3_epa_dha": 0.12,
+        "hydrolyzed_peptide": 0.06,
+        "urinary_acidifier": 0.07,
+        "low_fat_digestible": 0.80,
+        "glycemic_control": 0.16,
+        "hepatic_copper_low": 0.09,
+        "high_fiber": 0.95
+      },
+      "protein_sources": ["timothy_grass_meal", "alfalfa_meal"],
+      "clinic_repurchase_count": 1280,
+      "historical_exposure_pos": 1,
+      "base_logit": 2.20,
+      "warehouse_lots": [
+        {"depot_id": "WH-GZ-02", "region_code": "CN-440100", "lot_code": "LOT-LAGD01A", "available_units": 34, "expiry_date": "2027-08-08", "priority_weight": 1.5},
+        {"depot_id": "WH-CD-03", "region_code": "CN-510100", "lot_code": "LOT-LAGD01B", "available_units": 19, "expiry_date": "2027-05-05", "priority_weight": 1.0}
+      ]
     }
   ]
 }

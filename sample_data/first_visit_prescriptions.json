@@ -1,0 +1,72 @@
+{
+  "scenario": "new_campus_first_visit_lagomorph",
+  "clinic_id": "CLINIC-NEW-01",
+  "prescriptions": [
+    {
+      "prescription_id": "RX-FV-20261206-RAB-001",
+      "clinic_id": "CLINIC-NEW-01",
+      "submitted_at": "2026-12-06T08:30:00Z",
+      "patient_label": "兔·雪球（首诊，慢性肾衰疑似）",
+      "query": {
+        "query_id": "Q-LAG-RENAL-201",
+        "species": "lagomorph",
+        "weight_kg": 2.3,
+        "weight_tier": "small",
+        "symptoms": ["polydipsia", "polyuria", "elevated_creatinine", "renal", "kidney", "low_phosphorus", "weight_loss"],
+        "target_nutrients": {
+          "low_phosphorus": 0.95,
+          "restricted_protein": 0.85,
+          "omega3_epa_dha": 0.78
+        },
+        "destination_region": "CN-310000",
+        "requested_units": 6,
+        "eval_timestamp": "2026-12-06T08:30:00Z",
+        "ground_truth_skus": ["RX-LAG-RENAL-01", "RX-LAG-RENAL-WET"]
+      }
+    },
+    {
+      "prescription_id": "RX-FV-20261206-RAB-002",
+      "clinic_id": "CLINIC-NEW-01",
+      "submitted_at": "2026-12-06T10:00:00Z",
+      "patient_label": "兔·灰灰（新单，慢性肾衰复查处方）",
+      "query": {
+        "query_id": "Q-LAG-RENAL-202",
+        "species": "lagomorph",
+        "weight_kg": 2.1,
+        "weight_tier": "small",
+        "symptoms": ["polydipsia", "polyuria", "elevated_creatinine", "renal", "kidney", "low_phosphorus", "weight_loss"],
+        "target_nutrients": {
+          "low_phosphorus": 0.95,
+          "restricted_protein": 0.85,
+          "omega3_epa_dha": 0.78
+        },
+        "destination_region": "CN-310000",
+        "requested_units": 6,
+        "eval_timestamp": "2026-12-06T10:00:00Z",
+        "ground_truth_skus": ["RX-LAG-RENAL-01", "RX-LAG-RENAL-WET"]
+      }
+    },
+    {
+      "prescription_id": "RX-FV-20261206-RAB-003",
+      "clinic_id": "CLINIC-NEW-01",
+      "submitted_at": "2026-12-06T10:20:00Z",
+      "patient_label": "兔·团子（新单，泌尿结石/钙结晶）",
+      "query": {
+        "query_id": "Q-LAG-URINARY-203",
+        "species": "lagomorph",
+        "weight_kg": 1.8,
+        "weight_tier": "mini",
+        "symptoms": ["dysuria", "hematuria", "calcium_crystals", "urinary", "bladder"],
+        "target_nutrients": {
+          "urinary_acidifier": 0.95,
+          "low_phosphorus": 0.40,
+          "omega3_epa_dha": 0.55
+        },
+        "destination_region": "CN-440100",
+        "requested_units": 4,
+        "eval_timestamp": "2026-12-06T10:20:00Z",
+        "ground_truth_skus": ["RX-LAG-URINARY-01"]
+      }
+    }
+  ]
+}

@@ -60,6 +60,13 @@ class SymptomChannelRecallService:
     def get_diet(self, sku_id: str) -> PetDietRecord | None:
         return self._catalog_by_sku.get(sku_id)
 
+    def clinical_evidence_map(
+        self,
+        query: PetSymptomQuery,
+    ) -> dict[str, tuple[float, tuple[str, ...], float]]:
+        """Clinical-only evidence (BM25 raw, matched tokens, nutrient cosine) per species diet."""
+        return self._retriever.clinical_evidence_map(query)
+
     def list_diets(self) -> list[PetDietRecord]:
         return list(self._catalog_list)
 

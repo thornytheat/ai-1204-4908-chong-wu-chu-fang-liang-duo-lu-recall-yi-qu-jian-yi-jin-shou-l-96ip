@@ -2,7 +2,7 @@
 
 # pet_rx_recall · 宠物处方粮多路召回与疫区检疫禁售联动
 
-基于 Python 3.11 纯标准库（零第三方依赖、SQLite WAL 持久化、CLI + `ThreadingHTTPServer` HTTP API）构建的宠物处方粮检索与合规履约联动后端。系统以宠主病症检索需求、兽药批文台账与疫区检疫限运清单为输入，输出校准后的合规处方粮多路召回清单、无批文/疫区停售拦截单以及守恒对账台账。
+基于 Python 3.11 纯标准库（零第三方依赖、SQLite WAL 持久化、CLI + `ThreadingHTTPServer` HTTP API）构建的宠物处方粮检索与合规履约联动后端。系统以宠主病症检索需求、兽药批文台账与疫区检疫限运清单为输入，输出校准后的合规处方粮多路召回清单、无批文/疫区停售拦截单以及守恒对账台账；M8 进一步面向连锁新院区首诊场景，裁定集团共享热度的受限补充角色、按院区×物种复购成熟度切换本院复购，并以不可变处方快照保证迟到补录不改写已交付清单、同处方重试不新增对账记录。
 
 ## 架构与模块清单
 
@@ -16,7 +16,8 @@ src/pet_rx_recall/
 ├── warehouse_lot_guard/          # M5: 仓批近效期拦截、疫区版本联动与最大余额法配额守恒分配
 ├── pet_offer_assembler/          # M6: 合规处方粮清单组装与上游版本哈希驱动的缓存自动失效重算
 ├── vet_recall_audit/             # M7: 候选守恒（召回 = 放行 + 拦截）台账落盘与原子 JSON 导出
-├── cli.py                        # 命令行入口（demo / degraded / permit / recall / audit）
+├── first_visit_sourcing/        # M8: 新院区首诊来源治理（集团共享热度受限补充 / 本院复购成熟切换 / 不可变处方快照 / 重试幂等）
+├── cli.py                        # 命令行入口（demo / degraded / permit / recall / audit / first-visit）
 └── api.py                        # 标准库 ThreadingHTTPServer 与纯 dispatch 路由器
 ```
 
@@ -46,7 +47,19 @@ PYTHONPATH=src python3 -m pet_rx_recall.cli recall --species canine --symptoms p
 
 # 生成对账台账并原子导出 JSON
 PYTHONPATH=src python3 -m pet_rx_recall.cli audit --query-id Q-CAN-RENAL-101 --export-path ./exports/audit_report.json
+
+# 新院区首诊来源治理全流程：集团共享热度受限补充 -> 重试幂等 -> 迟到补录 -> 新单切换本院复购，
+# 并生成带来源说明的合规推荐清单（exports/first_visit/首诊合规推荐清单_来源说明.md）
+PYTHONPATH=src python3 -m pet_rx_recall.cli first-visit --export-dir ./exports/first_visit
 ```
+
+### 2.1 首诊来源策略（M8）要点
+
+连锁新院区在“院区 × 物种”维度没有本院复购时，系统对**集团共享热度**的角色作出明确裁定（完整契约见 [docs/FIRST_VISIT_SOURCE_POLICY.md](docs/FIRST_VISIT_SOURCE_POLICY.md)）：
+
+- 共享热度**只能**作为首诊候选的**受限覆盖补充信号**：临床 STRONG/MODERATE 锚点只按临床证据排序、热度不得前置；WEAK（临床把握不足）候选须有临床痕迹且通过补充席位（≤2 席、占比≤40%、一律排在锚点后）与兽医复核标注才能入单；零临床痕迹的高热度 SKU 硬排除。
+- 本院该物种复购达到三维阈值（事件≥6、件数≥20、SKU≥2）后，**后续新单**改用本院复购亲和度排序，集团热度退出。
+- 每张处方以 `prescription_id` 冻结不可变快照；同一处方重试返回同一清单且不新增 M7 对账记录；迟到补录按 `ingested_at` 可见性只影响之后的新单，不改写已交付清单。
 
 ### 3. 启动 HTTP 服务或 Docker Compose
 
@@ -75,3 +88,7 @@ curl -s http://127.0.0.1:18208/routes
 | `POST` | `/api/offers/assemble` | M6 完整合规处方粮清单与拦截明细组装 |
 | `POST` | `/api/audit/reconcile` | M7 候选守恒对账与可选原子 JSON 导出 |
 | `GET` | `/api/audit/ledger` | M7 查询已落盘对账台账 |
+| `GET` | `/api/first-visit/policy` | M8 查询首诊来源策略与院区×物种模式判定 |
+| `POST` | `/api/first-visit/prescriptions` | M8 交付/幂等重试带来源说明的首诊合规清单 |
+| `GET` | `/api/first-visit/prescriptions/{prescription_id}` | M8 回读不可变处方交付快照 |
+| `POST` | `/api/first-visit/repurchase/ingest` | M8 导入本院复购记录（含迟到补录，record_id 幂等） |

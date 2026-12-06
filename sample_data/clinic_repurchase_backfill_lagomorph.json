@@ -1,0 +1,55 @@
+{
+  "batch_id": "BF-LAG-20261206-01",
+  "dataset": "clinic_repurchase_late_backfill",
+  "description": "迟到的小物种（兔）历史复购补录批次：业务发生在 2026 年 11 月，但 2026-12-06 09:30 才由集团迁移通道补录入库。仅作用于入库之后的新单，不得改写此前已交付的处方清单。",
+  "records": [
+    {
+      "record_id": "RP-BF-LAG-001",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "lagomorph",
+      "sku_id": "RX-LAG-RENAL-01",
+      "repurchase_count": 26,
+      "order_count": 8,
+      "event_time": "2026-11-28T10:00:00Z",
+      "ingested_at": "2026-12-06T09:30:00Z",
+      "source_batch": "BF-LAG-20261206-01",
+      "note": "补录：11月兔慢性肾衰低磷处方粮复购"
+    },
+    {
+      "record_id": "RP-BF-LAG-002",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "lagomorph",
+      "sku_id": "RX-LAG-RENAL-WET",
+      "repurchase_count": 10,
+      "order_count": 3,
+      "event_time": "2026-11-25T10:00:00Z",
+      "ingested_at": "2026-12-06T09:30:00Z",
+      "source_batch": "BF-LAG-20261206-01",
+      "note": "补录：兔早期肾病湿粮复购"
+    },
+    {
+      "record_id": "RP-BF-LAG-003",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "lagomorph",
+      "sku_id": "RX-LAG-URINARY-01",
+      "repurchase_count": 18,
+      "order_count": 5,
+      "event_time": "2026-11-22T10:00:00Z",
+      "ingested_at": "2026-12-06T09:30:00Z",
+      "source_batch": "BF-LAG-20261206-01",
+      "note": "补录：兔泌尿结石处方粮本院高频复购"
+    },
+    {
+      "record_id": "RP-BF-LAG-004",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "lagomorph",
+      "sku_id": "RX-LAG-GI-FIBER-01",
+      "repurchase_count": 12,
+      "order_count": 4,
+      "event_time": "2026-11-18T10:00:00Z",
+      "ingested_at": "2026-12-06T09:30:00Z",
+      "source_batch": "BF-LAG-20261206-01",
+      "note": "补录：兔胃肠淤滞高纤维处方粮复购"
+    }
+  ]
+}

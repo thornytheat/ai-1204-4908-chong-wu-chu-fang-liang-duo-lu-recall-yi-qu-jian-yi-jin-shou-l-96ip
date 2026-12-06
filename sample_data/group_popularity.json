@@ -1,0 +1,30 @@
+{
+  "popularity_epoch_id": "GRP-HEAT-2026-12-W48",
+  "published_at": "2026-12-01T00:00:00Z",
+  "window_days": 90,
+  "source_name": "集团共享数据平台 · 连锁院区处方粮复购热度聚合",
+  "source_code": "GROUP_SHARED_POPULARITY",
+  "coverage": {
+    "campus_count": 47,
+    "region_scope": "CHAIN_ALL",
+    "refresh_cadence": "weekly"
+  },
+  "disclaimer": "跨院区聚合热度只反映集团整体高频倾向，是相关性信号而非临床证据；在新院区首诊中仅允许作为受临床痕迹硬门与席位上限约束的覆盖补充信号，不得单独入单、不得越过临床证据锚点排序。",
+  "signals": [
+    {"sku_id": "RX-CAN-RENAL-01", "species": "canine", "group_repurchase_count": 482, "group_order_count": 310, "active_campus_count": 44, "popularity_rank": 3},
+    {"sku_id": "RX-CAN-RENAL-02", "species": "canine", "group_repurchase_count": 215, "group_order_count": 142, "active_campus_count": 31, "popularity_rank": 12},
+    {"sku_id": "RX-FEL-URINARY-01", "species": "feline", "group_repurchase_count": 640, "group_order_count": 402, "active_campus_count": 46, "popularity_rank": 1},
+    {"sku_id": "RX-FEL-URINARY-02", "species": "feline", "group_repurchase_count": 185, "group_order_count": 120, "active_campus_count": 28, "popularity_rank": 15},
+    {"sku_id": "RX-CAN-HYPO-01", "species": "canine", "group_repurchase_count": 530, "group_order_count": 338, "active_campus_count": 45, "popularity_rank": 2},
+    {"sku_id": "RX-CAN-GASTRO-LF", "species": "canine", "group_repurchase_count": 412, "group_order_count": 266, "active_campus_count": 40, "popularity_rank": 5},
+    {"sku_id": "RX-FEL-DIABETIC-01", "species": "feline", "group_repurchase_count": 298, "group_order_count": 190, "active_campus_count": 35, "popularity_rank": 9},
+    {"sku_id": "RX-CAN-HEPATIC-01", "species": "canine", "group_repurchase_count": 176, "group_order_count": 118, "active_campus_count": 26, "popularity_rank": 16},
+    {"sku_id": "RX-CAN-RENAL-OLD", "species": "canine", "group_repurchase_count": 134, "group_order_count": 88, "active_campus_count": 22, "popularity_rank": 19},
+    {"sku_id": "RX-FEL-RENAL-01", "species": "feline", "group_repurchase_count": 390, "group_order_count": 250, "active_campus_count": 39, "popularity_rank": 6},
+    {"sku_id": "RX-LAG-DENTAL-01", "species": "lagomorph", "group_repurchase_count": 1280, "group_order_count": 960, "active_campus_count": 41, "popularity_rank": 17},
+    {"sku_id": "RX-LAG-GI-FIBER-01", "species": "lagomorph", "group_repurchase_count": 980, "group_order_count": 720, "active_campus_count": 38, "popularity_rank": 18},
+    {"sku_id": "RX-LAG-URINARY-01", "species": "lagomorph", "group_repurchase_count": 420, "group_order_count": 300, "active_campus_count": 22, "popularity_rank": 20},
+    {"sku_id": "RX-LAG-RENAL-01", "species": "lagomorph", "group_repurchase_count": 360, "group_order_count": 260, "active_campus_count": 19, "popularity_rank": 21},
+    {"sku_id": "RX-LAG-RENAL-WET", "species": "lagomorph", "group_repurchase_count": 210, "group_order_count": 150, "active_campus_count": 12, "popularity_rank": 22}
+  ]
+}

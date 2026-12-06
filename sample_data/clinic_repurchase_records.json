@@ -1,0 +1,42 @@
+{
+  "dataset": "clinic_repurchase_seed",
+  "description": "新院区 CLINIC-NEW-01 上线召回入口时已同步的本院复购台账：犬类已积累出复购记录（成熟），兔等小物种尚无本院记录。",
+  "records": [
+    {
+      "record_id": "RP-SEED-CAN-001",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "canine",
+      "sku_id": "RX-CAN-RENAL-01",
+      "repurchase_count": 18,
+      "order_count": 6,
+      "event_time": "2026-11-20T10:00:00Z",
+      "ingested_at": "2026-12-01T02:00:00Z",
+      "source_batch": "SEED-INIT-20261201",
+      "note": "新院区开院以来犬肾病处方粮复购"
+    },
+    {
+      "record_id": "RP-SEED-CAN-002",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "canine",
+      "sku_id": "RX-CAN-HYPO-01",
+      "repurchase_count": 14,
+      "order_count": 5,
+      "event_time": "2026-11-24T10:00:00Z",
+      "ingested_at": "2026-12-01T02:00:00Z",
+      "source_batch": "SEED-INIT-20261201",
+      "note": "犬低敏水解处方粮复购"
+    },
+    {
+      "record_id": "RP-SEED-CAN-003",
+      "clinic_id": "CLINIC-NEW-01",
+      "species": "canine",
+      "sku_id": "RX-CAN-GASTRO-LF",
+      "repurchase_count": 9,
+      "order_count": 3,
+      "event_time": "2026-11-27T10:00:00Z",
+      "ingested_at": "2026-12-01T02:00:00Z",
+      "source_batch": "SEED-INIT-20261201",
+      "note": "犬低脂易消化处方粮复购"
+    }
+  ]
+}

@@ -17,6 +17,8 @@ from pet_rx_recall.core.vet_store_db import (
     load_policy_config,
 )
 from pet_rx_recall.diet_score_calibrator.service import DietScoreCalibratorService
+from pet_rx_recall.first_visit_sourcing.contracts import PrescriptionRequest
+from pet_rx_recall.first_visit_sourcing.service import FirstVisitRecommendationService
 from pet_rx_recall.pet_offer_assembler.contracts import AssembledOfferResult
 from pet_rx_recall.pet_offer_assembler.service import PetOfferAssemblerService
 from pet_rx_recall.quarantine_region_gate.contracts import QuarantineRestriction
@@ -41,6 +43,10 @@ ROUTE_CATALOG: tuple[dict[str, str], ...] = (
     {"method": "POST", "path": "/api/offers/assemble", "summary": "M6 full compliance offer assembly with cache invalidation"},
     {"method": "POST", "path": "/api/audit/reconcile", "summary": "M7 reconcile candidate conservation and optionally export JSON"},
     {"method": "GET", "path": "/api/audit/ledger", "summary": "M7 query persisted SQLite WAL audit reconciliation ledger"},
+    {"method": "GET", "path": "/api/first-visit/policy", "summary": "M8 first-visit popularity role policy and clinic x species mode resolution"},
+    {"method": "POST", "path": "/api/first-visit/prescriptions", "summary": "M8 deliver idempotent source-annotated first-visit compliance list"},
+    {"method": "GET", "path": "/api/first-visit/prescriptions/{prescription_id}", "summary": "M8 fetch immutable delivered prescription snapshot"},
+    {"method": "POST", "path": "/api/first-visit/repurchase/ingest", "summary": "M8 ingest campus repurchase records including late backfill"},
 )
 
 
@@ -58,6 +64,7 @@ class PetRxRuntime:
     warehouse_svc: WarehouseLotGuardService
     assembler_svc: PetOfferAssemblerService
     audit_svc: VetRecallAuditService
+    first_visit_svc: FirstVisitRecommendationService | None = None
 
     @classmethod
     def bootstrap(
@@ -92,6 +99,23 @@ class PetRxRuntime:
         )
         audit_svc = VetRecallAuditService(store=store)
 
+        first_visit_svc = FirstVisitRecommendationService(
+            store=store,
+            recall_service=recall_svc,
+            assembler_service=assembler_svc,
+            permit_service=permit_svc,
+            quarantine_service=quarantine_svc,
+            warehouse_service=warehouse_svc,
+            audit_service=audit_svc,
+            policy=policy,
+        )
+        group_popularity_file = resolved_data / "group_popularity.json"
+        if group_popularity_file.is_file():
+            first_visit_svc.load_group_popularity_file(group_popularity_file)
+        seed_repurchase_file = resolved_data / "clinic_repurchase_records.json"
+        if seed_repurchase_file.is_file():
+            first_visit_svc.load_repurchase_seed_file(seed_repurchase_file)
+
         permit_svc.load_registry_file(resolved_data / "vet_permit_registry.json")
         quarantine_svc.load_epoch_from_file(
             resolved_data / "quarantine_restrictions.json", section=quarantine_section
@@ -108,6 +132,7 @@ class PetRxRuntime:
             warehouse_svc=warehouse_svc,
             assembler_svc=assembler_svc,
             audit_svc=audit_svc,
+            first_visit_svc=first_visit_svc,
         )
 
     def close(self) -> None:
@@ -247,6 +272,60 @@ def dispatch(
                 return 200, entry
             limit = int(query_params.get("limit", ["20"])[0])
             return 200, {"entries": rt.audit_svc.list_ledger_entries(limit=limit)}
+
+        # -- M8 first-visit source governance ----------------------------------
+        if verb == "GET" and route == "/api/first-visit/policy":
+            if rt.first_visit_svc is None:
+                return 503, {"error": "FIRST_VISIT_SERVICE_UNAVAILABLE"}
+            default_clinic = str(rt.policy.get("first_visit", {}).get("clinic_id_default", "CLINIC-NEW-01"))
+            clinic_id = query_params.get("clinic_id", [default_clinic])[0]
+            species = query_params.get("species", ["canine"])[0]
+            at = query_params.get("at", [None])[0]
+            decision = rt.first_visit_svc.resolve_mode(clinic_id, species, at=at)
+            epoch = rt.first_visit_svc.state_store.get_active_group_popularity()
+            return 200, {
+                "policy": rt.first_visit_svc.policy_overview(),
+                "mode_decision": decision.to_dict(),
+                "active_group_popularity": epoch.to_dict() if epoch else None,
+            }
+
+        if verb == "POST" and route == "/api/first-visit/prescriptions":
+            if rt.first_visit_svc is None:
+                return 503, {"error": "FIRST_VISIT_SERVICE_UNAVAILABLE"}
+            default_clinic = str(rt.policy.get("first_visit", {}).get("clinic_id_default", "CLINIC-NEW-01"))
+            request = PrescriptionRequest.from_dict(body, default_clinic=default_clinic)
+            recommendation = rt.first_visit_svc.deliver(request)
+            return 200, recommendation.to_dict()
+
+        if verb == "POST" and route == "/api/first-visit/repurchase/ingest":
+            if rt.first_visit_svc is None:
+                return 503, {"error": "FIRST_VISIT_SERVICE_UNAVAILABLE"}
+            records = body.get("records")
+            if not isinstance(records, list):
+                return 400, {"error": "INVALID_REQUEST", "detail": "records must be a list"}
+            result = rt.first_visit_svc.ingest_repurchase_records(
+                records,
+                ingested_at=body.get("ingested_at"),
+                source_batch=body.get("source_batch"),
+            )
+            return 200, result
+
+        if verb == "GET" and (
+            route == "/api/first-visit/prescriptions"
+            or route.startswith("/api/first-visit/prescriptions/")
+        ):
+            if rt.first_visit_svc is None:
+                return 503, {"error": "FIRST_VISIT_SERVICE_UNAVAILABLE"}
+            if route == "/api/first-visit/prescriptions":
+                pid = query_params.get("prescription_id", [None])[0]
+            else:
+                pid = route.rsplit("/", 1)[-1]
+            if not pid:
+                return 400, {"error": "INVALID_REQUEST", "detail": "prescription_id required"}
+            snapshot = rt.first_visit_svc.get_delivery(str(pid))
+            if snapshot is None:
+                return 404, {"error": "PRESCRIPTION_NOT_FOUND", "prescription_id": pid}
+            return 200, snapshot
 
         return 404, {"error": "ROUTE_NOT_FOUND", "method": verb, "path": route}
     except (KeyError, ValueError, TypeError) as exc:

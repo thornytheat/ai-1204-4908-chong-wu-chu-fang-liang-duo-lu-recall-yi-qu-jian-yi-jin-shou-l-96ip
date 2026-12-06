@@ -9,6 +9,7 @@ import json
 import os
 import sqlite3
 import tempfile
+import threading
 from pathlib import Path
 from typing import Any, Iterator
 
@@ -133,6 +134,7 @@ class VetStoreDB:
     def __init__(self, db_path: str | Path = ":memory:") -> None:
         self.db_path = str(db_path)
         self._memory_conn: sqlite3.Connection | None = None
+        self._memory_lock = threading.RLock()
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         else:
@@ -140,7 +142,13 @@ class VetStoreDB:
         self.initialize_schema()
 
     def _open_connection(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path, timeout=15.0)
+        # The shared :memory: connection is used by ThreadingHTTPServer worker threads;
+        # serialize access via _memory_lock in transaction() and disable thread affinity.
+        conn = sqlite3.connect(
+            self.db_path,
+            timeout=15.0,
+            check_same_thread=(self.db_path != ":memory:"),
+        )
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys = ON")
         if self.db_path != ":memory:":
@@ -152,12 +160,13 @@ class VetStoreDB:
     def transaction(self) -> Iterator[sqlite3.Connection]:
         if self._memory_conn is not None:
             conn = self._memory_conn
-            try:
-                yield conn
-                conn.commit()
-            except Exception:
-                conn.rollback()
-                raise
+            with self._memory_lock:
+                try:
+                    yield conn
+                    conn.commit()
+                except Exception:
+                    conn.rollback()
+                    raise
             return
 
         conn = self._open_connection()

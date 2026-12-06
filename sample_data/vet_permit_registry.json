@@ -132,6 +132,61 @@
       "valid_until": "2027-12-31T00:00:00Z",
       "issuer": "MARA_VET_BUREAU",
       "note": "猫慢性肾衰处方粮正式批文"
+    },
+    {
+      "permit_id": "VET-2026-0011",
+      "sku_id": "RX-LAG-RENAL-01",
+      "approval_code": "兽药字202608011",
+      "allowed_species": ["lagomorph"],
+      "rule_type": "APPROVED_ACTIVE",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-12-31T00:00:00Z",
+      "issuer": "MARA_VET_BUREAU",
+      "note": "兔慢性肾衰低磷处方粮正式批文（小物种目录扩展）"
+    },
+    {
+      "permit_id": "VET-2026-0012",
+      "sku_id": "RX-LAG-RENAL-WET",
+      "approval_code": "兽药字202608012",
+      "allowed_species": ["lagomorph"],
+      "rule_type": "CONDITIONAL_VET_RX",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-06-30T00:00:00Z",
+      "issuer": "MARA_VET_BUREAU",
+      "note": "兔早期肾病湿粮需凭执业兽医师电子处方放行"
+    },
+    {
+      "permit_id": "VET-2026-0013",
+      "sku_id": "RX-LAG-URINARY-01",
+      "approval_code": "兽药字202608013",
+      "allowed_species": ["lagomorph"],
+      "rule_type": "APPROVED_ACTIVE",
+      "valid_from": "2026-02-01T00:00:00Z",
+      "valid_until": "2028-01-01T00:00:00Z",
+      "issuer": "MARA_VET_BUREAU",
+      "note": "兔泌尿结石低钙酸化处方粮正式批文"
+    },
+    {
+      "permit_id": "VET-2026-0014",
+      "sku_id": "RX-LAG-GI-FIBER-01",
+      "approval_code": "兽药字202608014",
+      "allowed_species": ["lagomorph"],
+      "rule_type": "APPROVED_ACTIVE",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-12-31T00:00:00Z",
+      "issuer": "MARA_VET_BUREAU",
+      "note": "兔胃肠淤滞高纤维处方粮正式批文"
+    },
+    {
+      "permit_id": "VET-2026-0015",
+      "sku_id": "RX-LAG-DENTAL-01",
+      "approval_code": "兽药字202608015",
+      "allowed_species": ["lagomorph"],
+      "rule_type": "APPROVED_ACTIVE",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-12-31T00:00:00Z",
+      "issuer": "MARA_VET_BUREAU",
+      "note": "兔牙齿咬合磨损高纤维处方粮正式批文"
     }
   ]
 }

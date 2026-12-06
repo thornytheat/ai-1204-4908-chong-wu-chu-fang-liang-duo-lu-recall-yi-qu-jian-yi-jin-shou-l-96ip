@@ -38,5 +38,47 @@
   "warehouse": {
     "min_remaining_shelf_days": 45,
     "max_depots_per_order": 4
+  },
+  "first_visit": {
+    "policy_version": "fv-source-policy-2026.12.r1",
+    "clinic_id_default": "CLINIC-NEW-01",
+    "list_size_target": 5,
+    "clinical": {
+      "bm25_weight": 0.5,
+      "nutrient_weight": 0.5,
+      "strong_min_symptom_matches": 2,
+      "strong_min_nutrient_cosine": 0.65,
+      "moderate_min_symptom_matches": 1,
+      "moderate_min_nutrient_cosine": 0.5,
+      "weak_min_nutrient_cosine": 0.3,
+      "supplement_min_clinical_score": 0.15
+    },
+    "group_popularity": {
+      "role": "COVER_SUPPLEMENT_ONLY",
+      "enabled": true,
+      "pool_size": 10,
+      "max_supplement_slots": 2,
+      "max_share_of_list": 0.4,
+      "require_clinical_trace": true,
+      "must_follow_clinical_anchors": true,
+      "allow_popularity_only": false,
+      "heat_formula": "log1p(group_repurchase_count)"
+    },
+    "own_repurchase": {
+      "maturity_min_repurchase_events": 6,
+      "maturity_min_total_count": 20,
+      "maturity_min_distinct_skus": 2,
+      "affinity_formula": "log1p(total_repurchase_count) * (1 + 0.35 * matched_symptom_count)",
+      "weight_tier_bonus": 0.018,
+      "pool_size": 10,
+      "switch_mode": "OWN_CLINIC_REPURCHASE"
+    },
+    "snapshot": {
+      "immutable_delivered_list": true,
+      "idempotency_key": "prescription_id",
+      "retry_returns_snapshot": true,
+      "retry_skips_audit_ledger": true,
+      "late_backfill_affects_future_orders_only": true
+    }
   }
 }

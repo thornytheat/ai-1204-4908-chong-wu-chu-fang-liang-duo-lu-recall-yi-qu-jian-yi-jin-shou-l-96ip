@@ -9,6 +9,8 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from pet_rx_recall.api import PetRxRuntime
+from pet_rx_recall.first_visit_sourcing.contracts import PrescriptionRequest
+from pet_rx_recall.first_visit_sourcing.scenario import run_cli_first_visit
 from pet_rx_recall.symptom_channel_recall.contracts import PetSymptomQuery
 from pet_rx_recall.warehouse_lot_guard.contracts import WarehouseLotSpec
 
@@ -179,6 +181,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_aud.add_argument("--query-id", default="Q-CAN-RENAL-101")
     p_aud.add_argument("--export-path", default=None)
     p_aud.add_argument("--db", default=":memory:")
+
+    p_fv = sub.add_parser(
+        "first-visit",
+        help="M8 new-campus first-visit shared-popularity policy scenario or single prescription delivery",
+    )
+    p_fv.add_argument("--db", default=":memory:")
+    p_fv.add_argument("--data-dir", default=None)
+    p_fv.add_argument("--export-dir", default="exports/first_visit")
+    p_fv.add_argument(
+        "--request",
+        default=None,
+        help="Optional PrescriptionRequest JSON file; when set, deliver one prescription idempotently",
+    )
+    p_fv.add_argument("--export-path", default=None, help="Optional JSON export for the single delivered list")
     return parser
 
 
@@ -236,6 +252,28 @@ def main(argv: Sequence[str] | None = None) -> int:
                 output["export_manifest"] = manifest.to_dict()
         finally:
             rt.close()
+    elif args.command == "first-visit":
+        if args.request:
+            rt = PetRxRuntime.bootstrap(db_path=args.db, data_dir=args.data_dir)
+            try:
+                request_doc = _load_json(Path(args.request))
+                default_clinic = str(rt.policy.get("first_visit", {}).get("clinic_id_default", "CLINIC-NEW-01"))
+                request = PrescriptionRequest.from_dict(request_doc, default_clinic=default_clinic)
+                rec = rt.first_visit_svc.deliver(request)  # type: ignore[union-attr]
+                output = rec.to_dict()
+                if args.export_path:
+                    manifest_sha = rt.first_visit_svc.export_recommendation_json(  # type: ignore[union-attr]
+                        rec, args.export_path
+                    )
+                    output["export"] = {"path": args.export_path, "file_sha256": manifest_sha}
+            finally:
+                rt.close()
+        else:
+            output = run_cli_first_visit(
+                db_path=args.db,
+                data_dir=args.data_dir,
+                export_dir=args.export_dir,
+            )
     else:
         parser.error(f"Unknown command: {args.command}")
         return 2

@@ -106,6 +106,24 @@ class MultiChannelRetriever:
             return 0.0
         return dot / (norm_a * norm_b)
 
+    def clinical_evidence_map(
+        self,
+        query: PetSymptomQuery,
+    ) -> dict[str, tuple[float, tuple[str, ...], float]]:
+        """Return raw BM25 score, matched symptom tokens, and nutrient cosine for every species-eligible diet.
+
+        This is the clinical-only evidence view consumed by the M8 first-visit sourcing policy:
+        it deliberately excludes the behavioral repurchase/popularity channels so that shared
+        heat can never be mistaken for clinical evidence.
+        """
+        eligible = [diet for diet in self._catalog if query.species in diet.species]
+        evidence: dict[str, tuple[float, tuple[str, ...], float]] = {}
+        for diet in eligible:
+            bm25_val, matched = self._bm25_score(query, diet)
+            cos_val = self._cosine_similarity(query.target_nutrients, diet.nutrient_vector)
+            evidence[diet.sku_id] = (bm25_val, matched, cos_val)
+        return evidence
+
     def retrieve_channels(
         self,
         query: PetSymptomQuery,
